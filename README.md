@@ -1,70 +1,47 @@
-# Getting Started with Create React App
+Практические задания по ReactJS: работа с useState
+Цель данного материала — научиться системно применять хук useState в React для управления состоянием компонентов. Документ содержит пример с объяснением и набор задач для самостоятельной практики.
+Пример: Счётчик с кнопками «+» и «–»
+Описание:
+Создать компонент, который отображает текущее значение счётчика (начальное значение = 0) и изменяет его при нажатии на кнопки «+» и «–».
+Решение:
+import { useState } from "react";
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+function Counter() {
+  const [count, setCount] = useState(0);
 
-## Available Scripts
+  const increment = () => setCount(count + 1);
+  const decrement = () => setCount(count - 1);
 
-In the project directory, you can run:
+  return (
+    <div style={{ textAlign: "center", marginTop: "40px" }}>
+      <h2>Счётчик: {count}</h2>
+      <button onClick={decrement}>–</button>
+      <button onClick={increment}>+</button>
+    </div>
+  );
+}
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+export default Counter;
+Пошаговое объяснение:
+1. Импортируется хук useState из React.
+2. Создаётся переменная состояния count и функция setCount, которая обновляет значение.
+3. Начальное значение состояния — 0.
+4. Функции increment и decrement изменяют состояние.
+5. При вызове setCount компонент перерисовывается с новым значением.
+6. JSX отображает текущее значение и кнопки для изменения.
+Важно:
+- Нельзя изменять состояние напрямую (например, count = count + 1). Используется только функция setCount.
+- Каждый вызов setCount вызывает повторный рендер компонента.
+- useState создаёт независимое состояние для каждого экземпляра компонента.
+- 
+Задачи для самостоятельной практики
+1. Переключатель (Toggle Button)
+Создать компонент с кнопкой, которая меняет надпись между «Включено» и «Выключено». Цвет кнопки также должен меняться при переключении.
+2. Управляемое поле ввода (Echo Input)
+Сделать компонент с полем ввода, где при вводе текста под полем отображается строка «Вы ввели: ...».
+3. Список задач (Mini To-Do)
+Создать компонент с полем для ввода текста и кнопкой «Добавить». Под ним должен отображаться список всех добавленных задач.
+4. Счётчик с шагом
+Добавить поле для ввода шага и кнопки «+» и «–». При нажатии значение счётчика изменяется на указанное количество шагов.
+5. Светофор
+Создать компонент с тремя кругами (красный, жёлтый, зелёный) и кнопкой «Следующий». При нажатии активный свет меняется по циклу: красный → жёлтый → зелёный → красный.
