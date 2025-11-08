@@ -1,12 +1,11 @@
 import "./App.css";
+import ControlInput from "./components/ControlInput/ControlInput";
 import ToggleButton from "./components/ToggleButton/ToggleButton";
 function App() {
   return (
     <div className="App">
-      <header className="App-header">
-        <h1>Hello World</h1>
-        <ToggleButton />
-      </header>
+      <ToggleButton />
+      <ControlInput />
     </div>
   );
 }

@@ -4,11 +4,10 @@ function ToggleButton() {
   const [isActive, setIsactive] = useState(false);
   const handleBtn = () => {
     setIsactive((prev) => !prev);
-    console.log(isActive);
   };
   return (
-    <div className="btn-container">
-      <h1>First Task</h1>
+    <div className="container">
+      <h3>Задача 1: Toggle Button</h3>
       <button
         className={`toggle-btn ${isActive ? "active" : ""}`}
         onClick={() => handleBtn()}
